@@ -1,21 +1,60 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#101522"><title>VYRO ADMIN</title>
+<meta name="theme-color" content="#101522"><meta http-equiv="cache-control" content="no-cache"><title>VYRO ADMIN</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}body{background:#101522;color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}.page{width:100%;max-width:420px;text-align:center}.logo{width:75px;height:75px;margin:0 auto 18px;border-radius:22px;background:#202c43;color:#65d9ff;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:bold}h1{font-size:28px;margin-bottom:10px}.subtitle{color:#9aaac2;margin-bottom:35px;font-size:14px;line-height:1.5}input{width:100%;padding:17px;border:1px solid #344158;border-radius:12px;background:#202c43;color:white;font-size:16px;outline:none;margin-bottom:18px}button{width:100%;padding:17px;border:0;border-radius:12px;background:#2877c8;color:white;font-size:16px;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}.hidden{display:none!important}.fingerprint{width:210px;height:210px;margin:30px auto 25px;border:3px solid #48bfff;border-radius:50%;background:#1d3554;display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 0 25px #168bd455;transition:.2s}.fingerprint svg{width:112px;height:112px;fill:none;stroke:#55c9ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.fingerprint:active{transform:scale(.96)}.fingerprint.working{animation:pulse 1s infinite}@keyframes pulse{0%,100%{box-shadow:0 0 15px #168bd455;transform:scale(1)}50%{box-shadow:0 0 40px #27b9ff99;transform:scale(1.035)}}.status{color:#9aaac2;margin-top:20px;min-height:24px;font-size:14px;line-height:1.5}.footer{margin-top:45px;color:#71819a;font-size:12px}.dashboard-card{background:#202c43;border-radius:15px;padding:22px;margin-top:15px;text-align:left}.small{font-size:12px;color:#91a6c4;margin-top:9px}
 </style></head><body>
-<section class="page" id="codePage"><div class="logo">V</div><h1>VYRO ADMIN</h1><p class="subtitle">Secure Administrator Login</p><input type="password" id="secretCode" placeholder="Enter Secret Code" autocomplete="off"><button id="confirmBtn">CONFIRM</button><p class="status" id="codeStatus"></p><div class="footer">Protected Admin Access · VYRO</div></section>
-<section class="page hidden" id="fingerPage"><div class="logo">V</div><h1 id="fingerTitle">Fingerprint Verification</h1><p class="subtitle" id="fingerSubtitle">Touch below to verify your identity</p><button class="fingerprint" id="fingerButton" aria-label="Start fingerprint verification"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12c-21 0-36 15-36 35M50 22c-15 0-26 11-26 25M50 32c-9 0-16 7-16 16 0 16-2 26-8 36M50 42c-4 0-7 3-7 7 0 20-2 32-8 42M50 12c21 0 36 15 36 35 0 15-2 27-7 39M50 22c15 0 26 11 26 25 0 12-2 23-6 33M50 32c9 0 16 7 16 16 0 11-1 21-5 31M50 52c0 16-1 27-4 36M60 55c0 12-1 22-4 31M40 55c0 9-1 18-4 26"/></svg></button><h2 id="fingerAction">VERIFY NOW</h2><p class="status" id="fingerStatus">Tap the fingerprint to continue</p><div class="footer">Secure Passkey Authentication</div></section>
-<section class="page hidden" id="dashboardPage"><div class="logo">V</div><h1>VYRO ADMIN</h1><p class="subtitle">Admin Dashboard</p><div class="dashboard-card"><h3>Overview</h3><p class="small">Passkey authentication successful. Admin session active for 8 hours in this tab.</p></div><div class="dashboard-card"><h3>Pending Videos</h3><p class="small">Video moderation tools will be connected next.</p></div><div class="dashboard-card"><h3>Approved Videos</h3></div><div class="dashboard-card"><h3>Rejected Videos</h3></div><button id="logoutBtn" style="margin-top:20px;background:#344158">LOG OUT</button></section>
+<section class="page" id="codePage"><div class="logo">V</div><h1>VYRO ADMIN</h1><p class="subtitle">Secure Administrator Login</p><input type="password" id="secretCode" placeholder="Enter Secret Code" autocomplete="off"><button id="confirmBtn" type="button">CONFIRM</button><p class="status" id="codeStatus"></p><div class="footer">Protected Admin Access · VYRO</div></section>
+<section class="page hidden" id="fingerPage"><div class="logo">V</div><h1 id="fingerTitle">Fingerprint Verification</h1><p class="subtitle" id="fingerSubtitle">Touch below to verify your identity</p><button class="fingerprint" id="fingerButton" type="button" aria-label="Start fingerprint verification"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12c-21 0-36 15-36 35M50 22c-15 0-26 11-26 25M50 32c-9 0-16 7-16 16 0 16-2 26-8 36M50 42c-4 0-7 3-7 7 0 20-2 32-8 42M50 12c21 0 36 15 36 35 0 15-2 27-7 39M50 22c15 0 26 11 26 25 0 12-2 23-6 33M50 32c9 0 16 7 16 16 0 11-1 21-5 31M50 52c0 16-1 27-4 36M60 55c0 12-1 22-4 31M40 55c0 9-1 18-4 26"/></svg></button><h2 id="fingerAction">VERIFY NOW</h2><p class="status" id="fingerStatus">Tap the fingerprint to continue</p><div class="footer">Secure Passkey Authentication</div></section>
+<section class="page hidden" id="dashboardPage"><div class="logo">V</div><h1>VYRO ADMIN</h1><p class="subtitle">Admin Dashboard</p><div class="dashboard-card"><h3>Overview</h3><p class="small">Passkey authentication successful. Admin session active for 8 hours in this tab.</p></div><div class="dashboard-card"><h3>Pending Videos</h3><p class="small">Video moderation tools will be connected next.</p></div><div class="dashboard-card"><h3>Approved Videos</h3></div><div class="dashboard-card"><h3>Rejected Videos</h3></div><button id="logoutBtn" type="button" style="margin-top:20px;background:#344158">LOG OUT</button></section>
 <script type="module">
-import { startRegistration, startAuthentication } from "https://esm.sh/@simplewebauthn/browser@14.1.0";
 const API="https://gkpcyicpssvjaguwpufh.supabase.co/functions/v1/vyro-admin-auth";
 const $=id=>document.getElementById(id);let secret="";
-async function api(data){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,code:secret})});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||"Request failed.");return j}
+async function api(data){
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,code:secret})});
+  let j;try{j=await r.json()}catch(_){throw new Error("Server returned an invalid response.")}
+  if(!r.ok||!j.ok)throw new Error(j.error||("Request failed ("+r.status+")."));
+  return j;
+}
 function page(id){["codePage","fingerPage","dashboardPage"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function busy(on,msg){$("fingerButton").disabled=on;$("fingerButton").classList.toggle("working",on);$("fingerStatus").textContent=msg}
-$("confirmBtn").addEventListener("click",async()=>{secret=$("secretCode").value.trim();if(!secret){$("codeStatus").textContent="Please enter your Secret Code.";return}$("confirmBtn").disabled=true;$("codeStatus").textContent="Checking Secret Code...";try{const r=await api({action:"check-code"});page("fingerPage");$("fingerTitle").textContent=r.hasPasskey?"Fingerprint Verification":"Create Admin Passkey";$("fingerSubtitle").textContent=r.hasPasskey?"Touch below to verify your identity":"First time only: register this device's fingerprint or screen lock";$("fingerAction").textContent=r.hasPasskey?"VERIFY NOW":"REGISTER NOW";$("fingerStatus").textContent=r.hasPasskey?"Tap the fingerprint to continue":"Tap to securely register your passkey"}catch(e){$("codeStatus").textContent=e.message||"Connection failed."}finally{$("confirmBtn").disabled=false}});
-$("fingerButton").addEventListener("click",async()=>{busy(true,"Preparing secure verification...");try{const state=await api({action:"check-code"});if(!state.hasPasskey){const setup=await api({action:"register-options"});busy(true,"Follow the Android security prompt to register...");const credential=await startRegistration({optionsJSON:setup.options});await api({action:"register-verify",challengeId:setup.challengeId,credential});$("fingerTitle").textContent="Passkey Created";$("fingerSubtitle").textContent="Your device passkey is now registered";$("fingerAction").textContent="CONTINUE";busy(false,"Passkey created successfully. Tap again to enter Admin.");return}busy(true,"Place your finger on the sensor or use your device screen lock...");const auth=await api({action:"auth-options"});const credential=await startAuthentication({optionsJSON:auth.options});busy(true,"Verifying passkey securely...");const result=await api({action:"auth-verify",challengeId:auth.challengeId,credential});sessionStorage.setItem("vyro_admin_session",result.sessionToken);page("dashboardPage")}catch(e){$("fingerStatus").textContent=e.name==="NotAllowedError"?"Verification cancelled or not completed. Please try again.":(e.message||"Verification failed. Please try again.")}finally{$("fingerButton").disabled=false;$("fingerButton").classList.remove("working")}});
-$("logoutBtn").addEventListener("click",()=>{sessionStorage.removeItem("vyro_admin_session");secret="";$("secretCode").value="";page("codePage")});
+$("confirmBtn").addEventListener("click",async()=>{
+  secret=$("secretCode").value.trim();
+  if(!secret){$("codeStatus").textContent="Please enter your Secret Code.";return}
+  $("confirmBtn").disabled=true;$("codeStatus").textContent="Checking Secret Code...";
+  try{
+    const r=await api({action:"check-code"});
+    page("fingerPage");
+    $("fingerTitle").textContent=r.hasPasskey?"Fingerprint Verification":"Create Admin Passkey";
+    $("fingerSubtitle").textContent=r.hasPasskey?"Touch below to verify your identity":"First time only: register this device's fingerprint or screen lock";
+    $("fingerAction").textContent=r.hasPasskey?"VERIFY NOW":"REGISTER NOW";
+    $("fingerStatus").textContent=r.hasPasskey?"Tap the fingerprint to continue":"Tap to securely register your passkey";
+  }catch(e){$("codeStatus").textContent=e.message||"Connection failed."}
+  finally{$("confirmBtn").disabled=false}
+});
+$("secretCode").addEventListener("keydown",e=>{if(e.key==="Enter")$("confirmBtn").click()});
+$("fingerButton").addEventListener("click",async()=>{
+  busy(true,"Preparing secure verification...");
+  try{
+    const {startRegistration,startAuthentication}=await import("https://esm.sh/@simplewebauthn/browser@14.1.0");
+    const state=await api({action:"check-code"});
+    if(!state.hasPasskey){
+      const setup=await api({action:"register-options"});
+      busy(true,"Follow the Android security prompt to register...");
+      const credential=await startRegistration({optionsJSON:setup.options});
+      await api({action:"register-verify",challengeId:setup.challengeId,credential});
+      $("fingerTitle").textContent="Passkey Created";$("fingerSubtitle").textContent="Your device passkey is now registered";$("fingerAction").textContent="CONTINUE";
+      busy(false,"Passkey created successfully. Tap again to enter Admin.");return;
+    }
+    busy(true,"Place your finger on the sensor or use your device screen lock...");
+    const auth=await api({action:"auth-options"});
+    const credential=await startAuthentication({optionsJSON:auth.options});
+    busy(true,"Verifying passkey securely...");
+    const result=await api({action:"auth-verify",challengeId:auth.challengeId,credential});
+    sessionStorage.setItem("vyro_admin_session",result.sessionToken);page("dashboardPage");
+  }catch(e){$("fingerStatus").textContent=e.name==="NotAllowedError"?"Verification cancelled or not completed. Please try again.":(e.message||"Verification failed. Please try again.")}
+  finally{$("fingerButton").disabled=false;$("fingerButton").classList.remove("working")}
+});
+$("logoutBtn").addEventListener("click",()=>{sessionStorage.removeItem("vyro_admin_session");secret="";$("secretCode").value="";$("codeStatus").textContent="";page("codePage")});
 </script></body></html>
