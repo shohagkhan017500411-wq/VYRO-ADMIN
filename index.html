@@ -453,7 +453,8 @@ async function verifyFace(){
 
    $("faceStatus").textContent="Face registered successfully.";
    stopCamera();
-   showPage("dashboardPage");
+   sessionStorage.setItem("vyro_admin_unlocked", "yes");
+window.location.href = "dashboard.html";
    return;
   }
 
@@ -475,7 +476,8 @@ async function verifyFace(){
   if(distance<0.48){
    $("faceStatus").textContent="Face matched. Admin unlocked.";
    stopCamera();
-   showPage("dashboardPage");
+   sessionStorage.setItem("vyro_admin_unlocked", "yes");
+window.location.href = "dashboard.html";
   }else{
    $("faceStatus").textContent=
     "Face did not match. Try again.";
