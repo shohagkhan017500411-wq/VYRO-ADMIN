@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYRO ADMIN</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #101522;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.page {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 18px;
+  border-radius: 22px;
+  background: #202c43;
+  color: #65d9ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #9aaac2;
+  margin-bottom: 35px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 17px;
+  border: 1px solid #344158;
+  border-radius: 12px;
+  background: #202c43;
+  color: white;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 18px;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 12px;
+  background: #2877c8;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.fingerprint {
+  width: 210px;
+  height: 210px;
+  margin: 35px auto 25px;
+  border: 3px solid #48bfff;
+  border-radius: 50%;
+  background: #1d3554;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 25px #168bd455;
+}
+
+.fingerprint span {
+  font-size: 105px;
+  color: #55c9ff;
+}
+
+.fingerprint:active {
+  transform: scale(.96);
+}
+
+.status {
+  color: #9aaac2;
+  margin-top: 20px;
+  min-height: 24px;
+  font-size: 14px;
+}
+
+.footer {
+  margin-top: 45px;
+  color: #71819a;
+  font-size: 12px;
+}
+
+.dashboard-card {
+  background: #202c43;
+  border-radius: 15px;
+  padding: 22px;
+  margin-top: 15px;
+  text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: SECRET CODE -->
+<section class="page" id="codePage">
+
+  <div class="logo">V</div>
+
+  <h1>VYRO ADMIN</h1>
+  <p class="subtitle">Secure Administrator Login</p>
+
+  <input
+    type="password"
+    id="secretCode"
+    placeholder="Enter Secret Code"
+    autocomplete="off"
+  >
+
+  <button id="confirmBtn" onclick="confirmCode()">
+    CONFIRM
+  </button>
+
+  <p class="status" id="codeStatus"></p>
+
+  <div class="footer">
+    Protected Admin Access · VYRO
+  </div>
+</section>
+
+
+<!-- PAGE 2: FINGERPRINT -->
+<section class="page hidden" id="fingerPage">
+
+  <div class="logo">V</div>
+
+  <h1>Fingerprint Verification</h1>
+
+  <p class="subtitle">
+    Touch below to verify your identity
+  </p>
+
+  <div class="fingerprint" onclick="verifyFingerprint()">
+    <span>◎</span>
+  </div>
+
+  <h2>VERIFY NOW</h2>
+
+  <p class="status" id="fingerStatus">
+    Tap the fingerprint to continue
+  </p>
+
+  <div class="footer">
+    Secure Passkey Authentication
+  </div>
+</section>
+
+
+<!-- PAGE 3: DASHBOARD -->
+<section class="page hidden" id="dashboardPage">
+
+  <div class="logo">V</div>
+
+  <h1>VYRO ADMIN</h1>
+  <p class="subtitle">Admin Dashboard</p>
+
+  <div class="dashboard-card">
+    <h3>Overview</h3>
+    <p style="color:#9aaac2;margin-top:12px">
+      Admin authentication successful.
+    </p>
+  </div>
+
+  <div class="dashboard-card">
+    <h3>Pending Videos</h3>
+  </div>
+
+  <div class="dashboard-card">
+    <h3>Approved Videos</h3>
+  </div>
+
+  <div class="dashboard-card">
+    <h3>Rejected Videos</h3>
+  </div>
+
+</section>
+
+
+<script>
+const AUTH_URL =
+"https://gkpcyicpssvjaguwpufh.supabase.co/functions/v1/vyro-admin-auth";
+
+
+async function confirmCode() {
+  const code = document.getElementById("secretCode").value.trim();
+  const status = document.getElementById("codeStatus");
+  const btn = document.getElementById("confirmBtn");
+
+  if (!code) {
+    status.textContent = "Please enter your Secret Code.";
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = "Checking Secret Code...";
+
+  try {
+    const response = await fetch(AUTH_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ code })
+    });
+
+    const result = await response.json();
+
+    if (response.ok && result.ok === true) {
+      document.getElementById("codePage")
+        .classList.add("hidden");
+
+      document.getElementById("fingerPage")
+        .classList.remove("hidden");
+
+    } else {
+      status.textContent = "Incorrect Secret Code.";
+    }
+
+  } catch (error) {
+    status.textContent = "Connection failed. Try again.";
+  }
+
+  btn.disabled = false;
+}
+
+
+async function verifyFingerprint() {
+  const status = document.getElementById("fingerStatus");
+
+  if (!window.PublicKeyCredential ||
+      !navigator.credentials) {
+    status.textContent =
+      "Passkey is not supported on this browser.";
+    return;
+  }
+
+  status.textContent = "Starting fingerprint verification...";
+
+  try {
+    // Actual WebAuthn challenge and verification
+    // endpoints must be implemented on the server.
+    status.textContent =
+      "Passkey server setup is not connected yet.";
+
+  } catch (error) {
+    status.textContent =
+      "Verification failed. Please try again.";
+  }
+}
+</script>
+
+</body>
+  </html>
