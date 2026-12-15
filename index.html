@@ -6,197 +6,511 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101522">
 <title>VYRO ADMIN</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{min-height:100vh;background:#101522;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}
+body{
+ min-height:100vh;background:#101522;color:#fff;
+ display:flex;align-items:center;justify-content:center;padding:20px
+}
 .page{width:100%;max-width:420px;text-align:center}
-.logo{width:76px;height:76px;margin:0 auto 20px;border-radius:23px;background:#202c43;color:#65d9ff;display:grid;place-items:center;font-size:42px;font-weight:800}
+.logo{
+ width:76px;height:76px;margin:0 auto 20px;border-radius:23px;
+ background:#202c43;color:#65d9ff;display:grid;place-items:center;
+ font-size:42px;font-weight:800
+}
 h1{font-size:28px;margin-bottom:10px}
-.subtitle{color:#9aaac2;font-size:14px;line-height:1.5;margin:0 auto 26px}
-#patternGrid{width:min(82vw,310px);height:min(82vw,310px);margin:0 auto 24px;padding:28px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:18px;touch-action:none;user-select:none;-webkit-user-select:none}
-.dot{position:relative;border:0;background:transparent;display:grid;place-items:center;touch-action:none}
-.dot:before{content:"";width:17px;height:17px;border-radius:50%;background:#52627b;border:2px solid #8393aa;transition:.12s}
-.dot.selected:before{width:25px;height:25px;background:#48bfff;border:5px solid #d8f5ff;box-shadow:0 0 18px #27b9ff}
-button.action{width:100%;padding:16px;border:0;border-radius:12px;background:#2877c8;color:#fff;font-weight:bold;font-size:16px}
-.status{min-height:25px;margin-top:18px;color:#9aaac2;font-size:14px;line-height:1.5}
-.footer{margin-top:38px;color:#71819a;font-size:12px}
+.subtitle{
+ color:#9aaac2;font-size:14px;line-height:1.5;
+ margin:0 auto 26px
+}
+#patternGrid{
+ width:min(82vw,310px);height:min(82vw,310px);
+ margin:0 auto 24px;padding:28px;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ grid-template-rows:repeat(3,1fr);gap:18px;
+ touch-action:none;user-select:none;-webkit-user-select:none
+}
+.dot{
+ position:relative;border:0;background:transparent;
+ display:grid;place-items:center;touch-action:none
+}
+.dot:before{
+ content:"";width:17px;height:17px;border-radius:50%;
+ background:#52627b;border:2px solid #8393aa;transition:.12s
+}
+.dot.selected:before{
+ width:25px;height:25px;background:#48bfff;
+ border:5px solid #d8f5ff;box-shadow:0 0 18px #27b9ff
+}
+button.action{
+ width:100%;padding:16px;border:0;border-radius:12px;
+ background:#2877c8;color:#fff;font-weight:bold;font-size:16px;
+ margin-top:10px
+}
+.status{
+ min-height:25px;margin-top:18px;color:#9aaac2;
+ font-size:14px;line-height:1.5
+}
+.footer{margin-top:30px;color:#71819a;font-size:12px}
 .hidden{display:none!important}
-.card{background:#202c43;border-radius:16px;padding:22px;margin:16px 0;text-align:left}
+.card{
+ background:#202c43;border-radius:16px;padding:22px;
+ margin:16px 0;text-align:left
+}
 .card p{font-size:13px;color:#9aaac2;margin-top:9px;line-height:1.5}
-.secondary{background:#344158!important;margin-top:12px}
+.secondary{background:#344158!important}
+#camera{
+ width:100%;max-height:300px;object-fit:cover;
+ background:#000;border-radius:16px;margin:10px 0;
+ transform:scaleX(-1)
+}
+.camera-box{background:#202c43;padding:14px;border-radius:16px}
+.small{font-size:12px;color:#9aaac2;line-height:1.5;margin-top:12px}
 </style>
 </head>
+
 <body>
 
+<!-- PATTERN LOCK -->
 <section class="page" id="lockPage">
-<div class="logo">V</div>
-<h1>VYRO ADMIN</h1>
-<p class="subtitle" id="instruction">Draw a new pattern to secure your admin panel.</p>
+ <div class="logo">V</div>
+ <h1>VYRO ADMIN</h1>
+ <p class="subtitle" id="instruction">
+  Draw your pattern to unlock.
+ </p>
 
-<div id="patternGrid">
-<button class="dot" type="button" data-dot="0"></button>
-<button class="dot" type="button" data-dot="1"></button>
-<button class="dot" type="button" data-dot="2"></button>
-<button class="dot" type="button" data-dot="3"></button>
-<button class="dot" type="button" data-dot="4"></button>
-<button class="dot" type="button" data-dot="5"></button>
-<button class="dot" type="button" data-dot="6"></button>
-<button class="dot" type="button" data-dot="7"></button>
-<button class="dot" type="button" data-dot="8"></button>
-</div>
+ <div id="patternGrid">
+  <button class="dot" type="button" data-dot="0"></button>
+  <button class="dot" type="button" data-dot="1"></button>
+  <button class="dot" type="button" data-dot="2"></button>
+  <button class="dot" type="button" data-dot="3"></button>
+  <button class="dot" type="button" data-dot="4"></button>
+  <button class="dot" type="button" data-dot="5"></button>
+  <button class="dot" type="button" data-dot="6"></button>
+  <button class="dot" type="button" data-dot="7"></button>
+  <button class="dot" type="button" data-dot="8"></button>
+ </div>
 
-<button class="action" id="clearBtn" type="button">CLEAR PATTERN</button>
-<p class="status" id="status">Connect at least 4 dots.</p>
-<div class="footer">VYRO ADMIN · PATTERN LOCK</div>
+ <button class="action" id="clearBtn" type="button">
+  CLEAR PATTERN
+ </button>
+ <p class="status" id="patternStatus">Connect at least 4 dots.</p>
+ <div class="footer">VYRO ADMIN · PATTERN LOCK</div>
 </section>
 
+<!-- FACE LOCK -->
+<section class="page hidden" id="facePage">
+ <div class="logo">V</div>
+ <h1>FACE LOCK</h1>
+ <p class="subtitle" id="faceInstruction">
+  Verify your face to continue.
+ </p>
+
+ <div class="camera-box">
+  <video id="camera" autoplay muted playsinline></video>
+  <button class="action" id="cameraBtn" type="button">
+   START CAMERA
+  </button>
+  <button class="action hidden" id="verifyBtn" type="button">
+   VERIFY MY FACE
+  </button>
+  <p class="small">
+   Keep your face clearly visible in the camera.
+  </p>
+ </div>
+
+ <p class="status" id="faceStatus">
+  Camera has not started.
+ </p>
+ <div class="footer">VYRO ADMIN · FACE LOCK</div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
 <section class="page hidden" id="dashboardPage">
-<div class="logo">V</div>
-<h1>VYRO ADMIN</h1>
-<p class="subtitle">Admin Dashboard</p>
-<div class="card"><h3>Overview</h3><p>Pattern verification successful. Admin panel unlocked on this device.</p></div>
-<div class="card"><h3>Pending Videos</h3><p>Video moderation tools will be connected here.</p></div>
-<div class="card"><h3>Approved Videos</h3></div>
-<div class="card"><h3>Rejected Videos</h3></div>
-<button class="action secondary" id="logoutBtn" type="button">LOCK ADMIN</button>
+ <div class="logo">V</div>
+ <h1>VYRO ADMIN</h1>
+ <p class="subtitle">Admin Dashboard</p>
+
+ <div class="card">
+  <h3>Overview</h3>
+  <p>Pattern and face verification successful.</p>
+ </div>
+
+ <div class="card">
+  <h3>Pending Videos</h3>
+  <p>Video moderation tools will be connected here.</p>
+ </div>
+
+ <div class="card">
+  <h3>Approved Videos</h3>
+ </div>
+
+ <div class="card">
+  <h3>Rejected Videos</h3>
+ </div>
+
+ <button class="action secondary" id="logoutBtn" type="button">
+  LOCK ADMIN
+ </button>
 </section>
+
+<!-- Face recognition library -->
+<script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 
 <script>
-const $=id=>document.getElementById(id);
-const dots=[...document.querySelectorAll(".dot")];
-const grid=$("patternGrid");
-let drawing=false,pattern=[],firstPattern=null;
-const KEY="vyro_pattern_hash_v1";
-const SALT="vyro-admin-pattern-v1";
+const $ = id => document.getElementById(id);
 
-function show(id){
-$("lockPage").classList.toggle("hidden",id!=="lockPage");
-$("dashboardPage").classList.toggle("hidden",id!=="dashboardPage");
+/* =================================
+   PATTERN LOCK
+   Keep the original storage key
+================================= */
+
+const dots = [...document.querySelectorAll(".dot")];
+const grid = $("patternGrid");
+
+let drawing = false;
+let pattern = [];
+let firstPattern = null;
+
+const KEY = "vyro_pattern_hash_v1";
+const SALT = "vyro-admin-pattern-v1";
+
+function showPage(id){
+ $("lockPage").classList.toggle("hidden",id!=="lockPage");
+ $("facePage").classList.toggle("hidden",id!=="facePage");
+ $("dashboardPage").classList.toggle("hidden",id!=="dashboardPage");
 }
 
 function paint(){
-dots.forEach((d,i)=>d.classList.toggle("selected",pattern.includes(i)));
+ dots.forEach((d,i)=>{
+  d.classList.toggle("selected",pattern.includes(i));
+ });
 }
 
 function clearPattern(){
-pattern=[];
-paint();
+ pattern=[];
+ paint();
 }
 
 function addDot(i){
-if(!pattern.includes(i)){
-pattern.push(i);
-paint();
-}
+ if(!pattern.includes(i)){
+  pattern.push(i);
+  paint();
+ }
 }
 
 function pointToDot(x,y){
-for(const d of dots){
-const r=d.getBoundingClientRect();
-const cx=r.left+r.width/2;
-const cy=r.top+r.height/2;
-if(Math.hypot(x-cx,y-cy)<Math.max(r.width,r.height)*.72)
-return Number(d.dataset.dot);
-}
-return -1;
+ for(const d of dots){
+  const r=d.getBoundingClientRect();
+  const cx=r.left+r.width/2;
+  const cy=r.top+r.height/2;
+
+  if(Math.hypot(x-cx,y-cy)<Math.max(r.width,r.height)*.72){
+   return Number(d.dataset.dot);
+  }
+ }
+ return -1;
 }
 
+/* Do not change this hashing method:
+   It matches the previous Pattern Lock. */
+
 async function digest(value){
-const data=new TextEncoder().encode(SALT+":"+value);
-const hash=await crypto.subtle.digest("SHA-256",data);
-return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("");
+ const data=new TextEncoder().encode(SALT+":"+value);
+ const hash=await crypto.subtle.digest("SHA-256",data);
+
+ return [...new Uint8Array(hash)]
+  .map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 
 function updateInstruction(){
-$("instruction").textContent=localStorage.getItem(KEY)
-?"Draw your pattern to unlock the admin panel."
-:"Draw a new pattern to secure your admin panel.";
+ $("instruction").textContent=localStorage.getItem(KEY)
+  ? "Draw your pattern to unlock the admin panel."
+  : "Draw a new pattern to secure your admin panel.";
 }
 
 grid.addEventListener("pointerdown",e=>{
-const i=pointToDot(e.clientX,e.clientY);
-if(i<0)return;
-e.preventDefault();
-drawing=true;
-clearPattern();
-addDot(i);
-grid.setPointerCapture(e.pointerId);
+ const i=pointToDot(e.clientX,e.clientY);
+ if(i<0)return;
+
+ e.preventDefault();
+ drawing=true;
+ clearPattern();
+ addDot(i);
+ grid.setPointerCapture(e.pointerId);
 });
 
 grid.addEventListener("pointermove",e=>{
-if(!drawing)return;
-const i=pointToDot(e.clientX,e.clientY);
-if(i>=0)addDot(i);
+ if(!drawing)return;
+ const i=pointToDot(e.clientX,e.clientY);
+ if(i>=0)addDot(i);
 });
 
-async function finish(){
-if(!drawing)return;
-drawing=false;
+async function finishPattern(){
+ if(!drawing)return;
+ drawing=false;
 
-if(pattern.length<4){
-$("status").textContent="Use at least 4 dots. Try again.";
-clearPattern();
-return;
+ if(pattern.length<4){
+  $("patternStatus").textContent="Use at least 4 dots. Try again.";
+  clearPattern();
+  return;
+ }
+
+ const value=pattern.join("-");
+ const stored=localStorage.getItem(KEY);
+
+ /* First-time pattern creation */
+ if(!stored){
+  if(firstPattern===null){
+   firstPattern=value;
+   $("patternStatus").textContent=
+    "Draw the same pattern again to confirm.";
+   clearPattern();
+   return;
+  }
+
+  if(firstPattern!==value){
+   firstPattern=null;
+   $("patternStatus").textContent=
+    "Patterns did not match. Start again.";
+   clearPattern();
+   return;
+  }
+
+  localStorage.setItem(KEY,await digest(value));
+  firstPattern=null;
+  clearPattern();
+
+  $("patternStatus").textContent="Pattern saved.";
+  openFaceLock();
+  return;
+ }
+
+ /* Existing pattern verification */
+ const entered=await digest(value);
+ clearPattern();
+
+ if(entered===stored){
+  $("patternStatus").textContent="Pattern correct.";
+  openFaceLock();
+ }else{
+  $("patternStatus").textContent="Wrong pattern. Try again.";
+ }
 }
 
-const value=pattern.join("-");
-const stored=localStorage.getItem(KEY);
-
-if(!stored){
-if(firstPattern===null){
-firstPattern=value;
-$("status").textContent="Draw the same pattern again to confirm.";
-clearPattern();
-return;
-}
-
-if(firstPattern!==value){
-firstPattern=null;
-$("status").textContent="Patterns did not match. Start again.";
-clearPattern();
-return;
-}
-
-localStorage.setItem(KEY,await digest(value));
-firstPattern=null;
-$("status").textContent="Pattern created. Admin unlocked.";
-clearPattern();
-show("dashboardPage");
-return;
-}
-
-const entered=await digest(value);
-clearPattern();
-
-if(entered===stored){
-$("status").textContent="Unlocked.";
-show("dashboardPage");
-}else{
-$("status").textContent="Wrong pattern. Try again.";
-}
-}
-
-grid.addEventListener("pointerup",finish);
+grid.addEventListener("pointerup",finishPattern);
 
 grid.addEventListener("pointercancel",()=>{
-drawing=false;
-clearPattern();
-$("status").textContent="Try drawing again.";
+ drawing=false;
+ clearPattern();
+ $("patternStatus").textContent="Try drawing again.";
 });
 
 $("clearBtn").addEventListener("click",()=>{
-clearPattern();
-firstPattern=null;
-$("status").textContent="Pattern cleared. Connect at least 4 dots.";
+ clearPattern();
+ firstPattern=null;
+ $("patternStatus").textContent="Pattern cleared. Connect at least 4 dots.";
 });
+
+/* =================================
+   FACE LOCK
+================================= */
+
+const FACE_KEY = "vyro_admin_face_descriptor_v1";
+const MODEL_URL =
+ "https://raw.githubusercontent.com/justadudewhohacks/face-api.js/master/weights";
+
+const video = $("camera");
+
+let cameraStream = null;
+let modelsLoaded = false;
+let faceMode = "verify";
+
+/* Load face recognition models */
+
+async function loadFaceModels(){
+ if(modelsLoaded)return;
+
+ if(typeof faceapi==="undefined"){
+  throw new Error("Face recognition library could not load. Refresh the page.");
+ }
+
+ $("faceStatus").textContent="Loading face recognition models...";
+
+ await Promise.all([
+  faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+  faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+  faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+ ]);
+
+ modelsLoaded=true;
+}
+
+/* Open face lock after correct pattern */
+
+function openFaceLock(){
+ showPage("facePage");
+
+ const saved=localStorage.getItem(FACE_KEY);
+
+ if(saved){
+  faceMode="verify";
+  $("faceInstruction").textContent=
+   "Pattern correct. Now verify your registered face.";
+  $("cameraBtn").textContent="START CAMERA";
+ }else{
+  faceMode="enroll";
+  $("faceInstruction").textContent=
+   "First-time setup: register your face to secure the admin panel.";
+  $("cameraBtn").textContent="REGISTER MY FACE";
+ }
+
+ $("verifyBtn").classList.add("hidden");
+ $("faceStatus").textContent="Start the camera to continue.";
+}
+
+/* Start phone camera */
+
+async function startCamera(){
+ try{
+  await loadFaceModels();
+
+  cameraStream=await navigator.mediaDevices.getUserMedia({
+   video:{
+    facingMode:"user",
+    width:{ideal:640},
+    height:{ideal:480}
+   },
+   audio:false
+  });
+
+  video.srcObject=cameraStream;
+  await video.play();
+
+  $("cameraBtn").classList.add("hidden");
+  $("verifyBtn").classList.remove("hidden");
+
+  $("faceStatus").textContent=
+   faceMode==="enroll"
+   ? "Camera ready. Look at the camera and register your face."
+   : "Camera ready. Look at the camera and verify your face.";
+
+ }catch(error){
+  $("faceStatus").textContent=
+   "Camera/model error: "+error.message+
+   ". Allow camera permission and try again.";
+ }
+}
+
+function stopCamera(){
+ if(cameraStream){
+  cameraStream.getTracks().forEach(track=>track.stop());
+  cameraStream=null;
+ }
+ video.srcObject=null;
+}
+
+/* Detect one face and create its face descriptor */
+
+async function getFaceDescriptor(){
+ if(!modelsLoaded)await loadFaceModels();
+
+ const detections=await faceapi
+  .detectAllFaces(
+   video,
+   new faceapi.TinyFaceDetectorOptions({
+    inputSize:320,
+    scoreThreshold:0.5
+   })
+  )
+  .withFaceLandmarks()
+  .withFaceDescriptors();
+
+ if(detections.length===0){
+  throw new Error("No face detected. Keep your face in front of the camera.");
+ }
+
+ if(detections.length>1){
+  throw new Error("More than one face detected. Only one person should be visible.");
+ }
+
+ return Array.from(detections[0].descriptor);
+}
+
+/* Register or verify face */
+
+async function verifyFace(){
+ $("verifyBtn").disabled=true;
+ $("faceStatus").textContent="Checking your face...";
+
+ try{
+  const descriptor=await getFaceDescriptor();
+
+  if(faceMode==="enroll"){
+   /* First face registration */
+   localStorage.setItem(FACE_KEY,JSON.stringify(descriptor));
+
+   $("faceStatus").textContent="Face registered successfully.";
+   stopCamera();
+   showPage("dashboardPage");
+   return;
+  }
+
+  /* Compare with the first registered face */
+  const saved=localStorage.getItem(FACE_KEY);
+
+  if(!saved){
+   throw new Error("No registered face found. Contact the site owner.");
+  }
+
+  const savedDescriptor=JSON.parse(saved);
+
+  const distance=faceapi.euclideanDistance(
+   new Float32Array(descriptor),
+   new Float32Array(savedDescriptor)
+  );
+
+  /* Lower distance means a closer match */
+  if(distance<0.48){
+   $("faceStatus").textContent="Face matched. Admin unlocked.";
+   stopCamera();
+   showPage("dashboardPage");
+  }else{
+   $("faceStatus").textContent=
+    "Face did not match. Try again.";
+  }
+
+ }catch(error){
+  $("faceStatus").textContent=error.message;
+ }finally{
+  $("verifyBtn").disabled=false;
+ }
+}
+
+$("cameraBtn").addEventListener("click",startCamera);
+$("verifyBtn").addEventListener("click",verifyFace);
+
+/* =================================
+   LOCK ADMIN
+================================= */
 
 $("logoutBtn").addEventListener("click",()=>{
-show("lockPage");
-clearPattern();
-$("status").textContent="Admin locked. Draw your pattern to continue.";
+ stopCamera();
+ showPage("lockPage");
+ clearPattern();
+ firstPattern=null;
+
+ $("patternStatus").textContent=
+  "Admin locked. Draw your pattern to continue.";
+
+ updateInstruction();
 });
 
+/* Initial screen */
 updateInstruction();
+showPage("lockPage");
 </script>
+
 </body>
 </html>
