@@ -12,7 +12,7 @@
 const API="https://gkpcyicpssvjaguwpufh.supabase.co/functions/v1/vyro-admin-auth";
 const $=id=>document.getElementById(id);let secret="";
 async function api(data){
-  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,code:secret})});
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_tacxZELy1PB4O8eY9-I4bw_nTDl7Ery"},body:JSON.stringify({...data,code:secret})});
   let j;try{j=await r.json()}catch(_){throw new Error("Server returned an invalid response.")}
   if(!r.ok||!j.ok)throw new Error(j.error||("Request failed ("+r.status+")."));
   return j;
