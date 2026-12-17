@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VYRO Send Money</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#101522;color:white;font-family:Arial}
+main{max-width:480px;margin:auto}
+h2{margin-top:10px}
+.card{background:#202c43;padding:20px;border-radius:16px;margin-top:18px}
+input{width:100%;padding:15px;margin:8px 0 15px;border:1px solid #465775;border-radius:10px;background:#111a2b;color:white;font-size:17px}
+button{border:0;border-radius:11px;padding:15px;font-size:16px;font-weight:bold;cursor:pointer}
+.primary{width:100%;background:#e83e8c;color:white;margin-top:10px}
+.secondary{background:#34445f;color:white;margin-top:10px}
+.hold{width:100%;background:#e83e8c;color:white;border-radius:40px;height:65px;margin-top:18px}
+.profile{text-align:center}
+.profile img{width:80px;height:80px;border-radius:50%;object-fit:cover}
+.uid{color:#55c9ff}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #465775}
+.muted{color:#aab8cc}
+.error{color:#ff8798}
+.success{color:#62e6a0}
+.hidden{display:none!important}
+video{width:100%;border-radius:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h2>💸 VYRO SEND MONEY</h2>
+<p class="muted">Admin Wallet Transfer</p>
+
+<div id="login" class="card">
+<h3>Admin Login</h3>
+<p class="muted">Google দিয়ে Admin account-এ লগইন করুন।</p>
+<button class="primary" id="loginBtn">Sign in with Google</button>
+</div>
+
+<div id="page1" class="card hidden">
+<h3>প্রাপকের UID</h3>
+<input id="uid" inputmode="numeric" maxlength="7" placeholder="৭ সংখ্যার UID">
+<button class="primary" id="findBtn">Continue</button>
+<button class="secondary" id="scanBtn">▦ Scan QR Code</button>
+<video id="video" class="hidden" playsinline></video>
+<p id="scanMsg" class="muted"></p>
+</div>
+
+<div id="page2" class="card hidden">
+<div class="profile">
+<img id="photo" src="https://www.gravatar.com/avatar/?d=mp">
+<h3 id="recipientName">User</h3>
+<p class="uid" id="recipientUid"></p>
+</div>
+<label>Amount (৳)</label>
+<input id="amount" type="number" min="0.01" max="50000" placeholder="টাকার পরিমাণ">
+<label>Note (Optional)</label>
+<input id="note" maxlength="160" placeholder="নোট লিখুন">
+<button class="primary" id="nextPin">Continue</button>
+</div>
+
+<div id="page3" class="card hidden">
+<div class="profile">
+<img id="pinPhoto" src="https://www.gravatar.com/avatar/?d=mp">
+<h3 id="pinName"></h3>
+<p class="uid" id="pinUid"></p>
+</div>
+<h3>Admin Security PIN</h3>
+<p class="muted">তোমার গোপন ৬ সংখ্যার PIN দাও।</p>
+<input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="৬ সংখ্যার PIN">
+<p id="pinError" class="error"></p>
+<button class="primary" id="verifyBtn">Verify PIN</button>
+</div>
+
+<div id="page4" class="card hidden">
+<h3>Confirm Transfer</h3>
+<div class="profile">
+<img id="confirmPhoto" src="https://www.gravatar.com/avatar/?d=mp">
+<h3 id="confirmName"></h3>
+<p class="uid" id="confirmUid"></p>
+</div>
+<div class="row"><span>Amount</span><b id="showAmount"></b></div>
+<div class="row"><span>Transfer Fee</span><b>৳0.00</b></div>
+<div class="row"><span>Admin Balance</span><b id="beforeBalance"></b></div>
+<div class="row"><span>New Balance</span><b id="afterBalance"></b></div>
+<p class="muted">৩ সেকেন্ড চেপে ধরে রাখুন। আগে ছেড়ে দিলে বাতিল হবে।</p>
+<button class="hold" id="holdBtn">PRESS & HOLD TO SEND MONEY</button>
+<p id="holdMsg" class="muted"></p>
+</div>
+
+<div id="page5" class="card hidden">
+<div class="profile">
+<h1 class="success">✓</h1>
+<h2 class="success">Successful!</h2>
+<p>Money Sent Successfully</p>
+<h1 id="successAmount"></h1>
+<p id="successRecipient"></p>
+</div>
+<div class="row"><span>Transaction ID</span><b id="successRef"></b></div>
+<div class="row"><span>Date</span><b id="successDate"></b></div>
+<div class="row"><span>Status</span><b class="success">Successful</b></div>
+<button class="secondary" id="shareBtn">Share Receipt</button>
+<button class="primary" onclick="location.href='dashboard.html'">Done</button>
+</div>
+
+<p id="message" class="error"></p>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+firebase.initializeApp({
+ apiKey:"AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+ authDomain:"bd-top-up-7cc7b.firebaseapp.com",
+ projectId:"bd-top-up-7cc7b",
+ storageBucket:"bd-top-up-7cc7b.firebasestorage.app",
+ messagingSenderId:"106650467176",
+ appId:"1:106650467176:web:204865206e7a9e3ad2b4dd"
+});
+
+const auth=firebase.auth();
+const API="https://gkpcyicpssvjaguwpufh.supabase.co/functions/v1/vyro-wallet";
+const $=id=>document.getElementById(id);
+
+let recipient=null;
+let pinSession=null;
+let balance=0;
+let timer=null;
+let sending=false;
+let stream=null;
+let receiptText="";
+
+function showPage(n){
+ for(let i=1;i<=5;i++) $("page"+i).classList.add("hidden");
+ $("page"+n).classList.remove("hidden");
+ $("message").textContent="";
+}
+
+auth.onAuthStateChanged(user=>{
+ if(user){
+  $("login").classList.add("hidden");
+  showPage(1);
+ }else{
+  $("login").classList.remove("hidden");
+  for(let i=1;i<=5;i++) $("page"+i).classList.add("hidden");
+ }
+});
+
+$("loginBtn").onclick=async()=>{
+ try{
+  await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+ }catch(e){$("message").textContent=e.message;}
+};
+
+async function request(url,body){
+ const user=auth.currentUser;
+ if(!user) throw Error("Admin login required");
+ const token=await user.getIdToken(true);
+ const res=await fetch(API+url,{
+  method:body?"POST":"GET",
+  headers:{
+   "Authorization":"Bearer "+token,
+   "Content-Type":"application/json"
+  },
+  body:body?JSON.stringify(body):undefined
+ });
+ const data=await res.json();
+ if(!res.ok) throw Error(data.error||"Request failed");
+ return data;
+}
+
+async function findUser(uid){
+ if(!/^\d{7}$/.test(uid)) throw Error("সঠিক ৭ সংখ্যার UID দিন");
+ const data=await request("?view=recipient&uid="+uid);
+ recipient=data.recipient;
+ if(!recipient) throw Error("User পাওয়া যায়নি");
+
+ const photo=recipient.photo_url||
+ "https://www.gravatar.com/avatar/?d=mp";
+
+ $("photo").src=photo;
+ $("pinPhoto").src=photo;
+ $("confirmPhoto").src=photo;
+
+ const name=recipient.display_name||recipient.username||"VYRO User";
+ $("recipientName").textContent=name;
+ $("pinName").textContent=name;
+ $("confirmName").textContent=name;
+
+ const id="UID: "+recipient.public_uid;
+ $("recipientUid").textContent=id;
+ $("pinUid").textContent=id;
+ $("confirmUid").textContent=id;
+
+ showPage(2);
+}
+
+$("findBtn").onclick=async()=>{
+ try{await findUser($("uid").value.trim());}
+ catch(e){$("message").textContent=e.message;}
+};
+
+$("nextPin").onclick=()=>{
+ const amount=Number($("amount").value);
+ if(!Number.isFinite(amount)||amount<=0||amount>50000){
+  $("message").textContent="৳0.01 থেকে ৳50,000 পর্যন্ত পরিমাণ দিন";
+  return;
+ }
+ showPage(3);
+};
+
+$("verifyBtn").onclick=async()=>{
+ $("pinError").textContent="";
+ try{
+  const result=await request("",{
+   action:"verify_pin",
+   pin:$("pin").value
+  });
+  pinSession=result.session_id;
+
+  const data=await request("?view=admin_balance");
+  balance=Number(data.balance||0);
+
+  const amount=Number($("amount").value);
+  $("showAmount").textContent="৳"+amount.toFixed(2);
+  $("beforeBalance").textContent="৳"+balance.toFixed(2);
+  $("afterBalance").textContent="৳"+(balance-amount).toFixed(2);
+  showPage(4);
+ }catch(e){
+  $("pinError").textContent=e.message;
+ }
+};
+
+$("scanBtn").onclick=async()=>{
+ try{
+  if(!("BarcodeDetector" in window))
+   throw Error("QR Scan সমর্থিত নয়। UID লিখুন।");
+
+  stream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:"environment"}
+  });
+  $("video").srcObject=stream;
+  $("video").classList.remove("hidden");
+  await $("video").play();
+
+  const detector=new BarcodeDetector({formats:["qr_code"]});
+  $("scanMsg").textContent="QR Code স্ক্যান হচ্ছে…";
+
+  const scan=async()=>{
+   if(!stream)return;
+   const codes=await detector.detect($("video"));
+   if(codes.length){
+    const match=codes[0].rawValue.match(/\d{7}/);
+    if(match){
+     stream.getTracks().forEach(t=>t.stop());
+     stream=null;
+     $("video").classList.add("hidden");
+     $("uid").value=match[0];
+     await findUser(match[0]);
+     return;
+    }
+   }
+   requestAnimationFrame(scan);
+  };
+  scan();
+ }catch(e){$("scanMsg").textContent=e.message;}
+};
+
+async function sendMoney(){
+ if(sending)return;
+ sending=true;
+ $("holdBtn").disabled=true;
+ $("holdMsg").textContent="টাকা পাঠানো হচ্ছে…";
+
+ try{
+  const data=await request("",{
+   action:"send_money",
+   session_id:pinSession,
+   recipient_uid:String(recipient.public_uid),
+   amount:Number($("amount").value),
+   note:$("note").value
+  });
+
+  const r=data.receipt||{};
+  const ref=r.reference||r.transaction_id||"VYRO";
+  const amount="৳"+Number($("amount").value).toFixed(2);
+  const name=$("recipientName").textContent;
+
+  $("successAmount").textContent=amount;
+  $("successRecipient").textContent=name+" · UID "+recipient.public_uid;
+  $("successRef").textContent=ref;
+  $("successDate").textContent=new Date().toLocaleString();
+
+  receiptText="VYRO Money Transfer\nAmount: "+amount+
+   "\nRecipient: "+name+
+   "\nUID: "+recipient.public_uid+
+   "\nTransaction: "+ref+
+   "\nDate: "+new Date().toLocaleString();
+
+  showPage(5);
+ }catch(e){
+  $("holdMsg").textContent=e.message;
+  $("holdBtn").disabled=false;
+  sending=false;
+ }
+}
+
+$("holdBtn").addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ if(sending)return;
+ $("holdMsg").textContent="৩ সেকেন্ড ধরে রাখুন…";
+ timer=setTimeout(sendMoney,3000);
+});
+
+function cancelHold(){
+ if(timer){
+  clearTimeout(timer);
+  timer=null;
+  if(!sending) $("holdMsg").textContent="বাতিল হয়েছে। আবার ধরে রাখুন।";
+ }
+}
+
+["pointerup","pointerleave","pointercancel"].forEach(event=>{
+ $("holdBtn").addEventListener(event,cancelHold);
+});
+
+$("shareBtn").onclick=async()=>{
+ try{
+  if(navigator.share) await navigator.share({text:receiptText});
+  else{
+   await navigator.clipboard.writeText(receiptText);
+   alert("Receipt copied");
+  }
+ }catch(e){}
+};
+</script>
+</body>
+</html>
