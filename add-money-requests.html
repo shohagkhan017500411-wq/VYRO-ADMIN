@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRO - Add Money Requests</title>
+<style>
+body{margin:0;background:#101522;color:white;font-family:Arial;padding:18px}
+h2{margin-top:10px}
+button{background:#635bff;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
+.card{background:#1c2638;padding:15px;border-radius:12px;margin:14px 0}
+p{margin:8px 0;color:#d7deea;overflow-wrap:anywhere}
+.muted{color:#9eabc0}
+#requests{margin-top:18px}
+</style>
+</head>
+<body>
+<h2>💳 Add Money Requests</h2>
+<p class="muted">VYRO ADMIN PANEL</p>
+
+<button id="loginBtn">Sign in with Google</button>
+<button id="refreshBtn" style="display:none">Refresh Requests</button>
+<p id="message">Admin login required.</p>
+<div id="requests"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+  authDomain:"bd-top-up-7cc7b.firebaseapp.com",
+  projectId:"bd-top-up-7cc7b",
+  storageBucket:"bd-top-up-7cc7b.firebasestorage.app",
+  messagingSenderId:"106650467176",
+  appId:"1:106650467176:web:204865206e7a9e3ad2b4dd"
+});
+
+const auth=firebase.auth();
+const API="https://gkpcyicpssvjaguwpufh.supabase.co/functions/v1/vyro-upload";
+
+const message=document.getElementById("message");
+const requests=document.getElementById("requests");
+const loginBtn=document.getElementById("loginBtn");
+const refreshBtn=document.getElementById("refreshBtn");
+
+loginBtn.onclick=async()=>{
+  try{
+    const provider=new firebase.auth.GoogleAuthProvider();
+    await auth.signInWithPopup(provider);
+  }catch(e){message.textContent=e.message;}
+};
+
+refreshBtn.onclick=loadRequests;
+
+auth.onAuthStateChanged(async user=>{
+  if(!user){
+    loginBtn.style.display="inline-block";
+    refreshBtn.style.display="none";
+    message.textContent="Please sign in with your Admin Google account.";
+    requests.innerHTML="";
+    return;
+  }
+  loginBtn.style.display="none";
+  refreshBtn.style.display="inline-block";
+  await loadRequests();
+});
+
+async function loadRequests(){
+  const user=auth.currentUser;
+  if(!user)return;
+
+  message.textContent="Loading requests...";
+  requests.innerHTML="";
+
+  try{
+    const token=await user.getIdToken(true);
+    const response=await fetch(
+      API+"?view=add_money_requests&status=pending",
+      {headers:{Authorization:"Bearer "+token}}
+    );
+
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||"Could not load requests");
+
+    const list=data.requests||[];
+    message.textContent="Pending Requests: "+list.length;
+
+    if(!list.length){
+      requests.innerHTML="<p>No pending requests.</p>";
+      return;
+    }
+
+    list.forEach(item=>{
+      const card=document.createElement("div");
+      card.className="card";
+
+      const fields=[
+        ["Name",item.user_name||"Not provided"],
+        ["Email",item.user_email||"Not provided"],
+        ["UID",item.user_id],
+        ["Amount","৳"+Number(item.amount).toFixed(2)],
+        ["Payment",item.payment_method],
+        ["Transaction ID",item.trx_id],
+        ["Status",item.status],
+        ["Submitted",new Date(item.created_at).toLocaleString()]
+      ];
+
+      fields.forEach(([label,value])=>{
+        const p=document.createElement("p");
+        p.textContent=label+": "+value;
+        card.appendChild(p);
+      });
+
+      requests.appendChild(card);
+    });
+  }catch(error){
+    message.textContent="Error: "+error.message;
+  }
+}
+</script>
+</body>
+  </html>
