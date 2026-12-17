@@ -93,11 +93,28 @@ async function loadRequests(){
     list.forEach(item=>{
       const card=document.createElement("div");
       card.className="card";
+if(item.profile_photo){
+        const photo=document.createElement("img");
+        photo.src=item.profile_photo;
+        photo.alt="Profile photo";
+        photo.style.cssText="width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:10px";
+        card.appendChild(photo);
+      }
+
+      const profile=document.createElement("p");
+      profile.textContent="Profile ID: "+(item.profile_uid||"Not set");
+      profile.style.fontWeight="bold";
+      card.appendChild(profile);
+
+      if(item.profile_username){
+        const username=document.createElement("p");
+        username.textContent="Username: @"+item.profile_username;
+        card.appendChild(username);
+      }
 
       const fields=[
-        ["Name",item.user_name||"Not provided"],
+        ["Name",item.profile_name||item.user_name||"Not provided"],
         ["Email",item.user_email||"Not provided"],
-        ["UID",item.user_id],
         ["Amount","৳"+Number(item.amount).toFixed(2)],
         ["Payment",item.payment_method],
         ["Transaction ID",item.trx_id],
@@ -110,6 +127,7 @@ async function loadRequests(){
         p.textContent=label+": "+value;
         card.appendChild(p);
       });
+      
 
       requests.appendChild(card);
     });
