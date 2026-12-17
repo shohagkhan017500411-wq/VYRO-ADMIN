@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -5,44 +6,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101522">
 <title>VYRO ADMIN Dashboard</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#101522;color:#fff;padding:18px}
 .container{max-width:850px;margin:auto}
-.header{display:flex;justify-content:space-between;align-items:center;margin:12px 0 25px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 25px}
 .logo{font-size:24px;font-weight:bold;color:#55c9ff}
 .subtitle{color:#9aaac2;font-size:13px;margin-top:6px}
+.balanceBox{display:flex;align-items:center;gap:8px;background:#e21378;padding:9px 10px;border-radius:24px;white-space:nowrap;box-shadow:0 4px 14px #0003}
+.balanceText{font-size:13px;font-weight:bold;color:#fff}
+.balanceBtn{border:1px solid #ffffff88;background:#fff;color:#d60069;border-radius:18px;padding:8px 11px;font-weight:bold;font-size:12px;cursor:pointer}
+.balanceBtn:disabled{opacity:.6}
 h2{font-size:19px;margin:25px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.card{
- background:#202c43;border:1px solid #30415d;
- padding:19px;border-radius:15px;min-height:110px;
-}
+.card{background:#202c43;border:1px solid #30415d;padding:19px;border-radius:15px;min-height:110px}
 .card .icon{font-size:25px;margin-bottom:12px}
 .card h3{font-size:15px}
 .number{font-size:25px;font-weight:bold;margin-top:9px;color:#55c9ff}
-.menu{
- display:flex;align-items:center;gap:13px;
- width:100%;padding:17px;margin-bottom:11px;
- border:1px solid #30415d;border-radius:13px;
- background:#202c43;color:white;text-align:left;
- font-size:15px;cursor:pointer;
-}
+.menu{display:flex;align-items:center;gap:13px;width:100%;padding:17px;margin-bottom:11px;border:1px solid #30415d;border-radius:13px;background:#202c43;color:white;text-align:left;font-size:15px;cursor:pointer}
 .menu:active{background:#30415d}
 .menu span{font-size:22px;width:30px}
-button.logout{
- width:100%;padding:16px;margin:25px 0;
- border:0;border-radius:12px;background:#b83245;
- color:white;font-size:16px;font-weight:bold;
-}
+button.logout{width:100%;padding:16px;margin:25px 0;border:0;border-radius:12px;background:#b83245;color:white;font-size:16px;font-weight:bold}
 .note{font-size:12px;color:#899bb5;text-align:center;margin:15px}
-@media(min-width:600px){
- .grid{grid-template-columns:repeat(4,1fr)}
-}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:390px){.logo{font-size:20px}.balanceBox{gap:5px;padding:7px}.balanceBtn{padding:7px 8px;font-size:11px}}
 </style>
 </head>
-
 <body>
 <div class="container">
 
@@ -51,7 +40,11 @@ button.logout{
    <div class="logo">VYRO ADMIN</div>
    <div class="subtitle">Admin Dashboard</div>
   </div>
-  <div>⚙️</div>
+
+  <div class="balanceBox">
+   <span class="balanceText" id="adminBalance">৳ ••••••</span>
+   <button class="balanceBtn" id="showBalanceBtn" type="button">ব্যালেন্স দেখুন</button>
+  </div>
  </div>
 
  <h2>Dashboard Overview</h2>
@@ -62,19 +55,16 @@ button.logout{
    <h3>মোট ইউজার</h3>
    <div class="number" id="totalUsers">—</div>
   </div>
-
   <div class="card">
    <div class="icon">🎬</div>
    <h3>মোট ভিডিও</h3>
    <div class="number" id="totalVideos">—</div>
   </div>
-
   <div class="card">
    <div class="icon">📢</div>
    <h3>মোট এড</h3>
    <div class="number" id="totalAds">—</div>
   </div>
-
   <div class="card">
    <div class="icon">📦</div>
    <h3>মোট প্রোডাক্ট</h3>
@@ -83,48 +73,41 @@ button.logout{
  </div>
 
  <h2>Content Management</h2>
-
  <button class="menu" onclick="openPage('add-video.html')">
   <span>🎬</span> ভিডিও যোগ করুন
- </button> 
+ </button>
+
  <h2>Wallet Management</h2>
-
-<button class="menu" onclick="openPage('add-money-requests.html')">
+ <button class="menu" onclick="openPage('add-money-requests.html')">
   <span>💳</span> Add Money Requests
-</button>
+ </button>
+ <button class="menu" onclick="openPage('send-money.html')">
+  <span>💸</span> Send Money
+ </button>
 
+ <h2>Management</h2>
  <button class="menu" onclick="openPage('add-ad.html')">
   <span>📢</span> এড যোগ করুন
  </button>
-
- <button class="menu" onclick="openPage('send-money.html')">
-  <span>💸</span> Send Money
- </button> 
- 
  <button class="menu" onclick="openPage('add-product.html')">
   <span>📦</span> প্রোডাক্ট যোগ করুন
  </button>
-
  <button class="menu" onclick="openPage('users.html')">
   <span>👥</span> ইউজার তালিকা
  </button>
 
  <h2>Video Management</h2>
-
  <button class="menu" onclick="openPage('pending-videos.html')">
   <span>⏳</span> Pending Videos
  </button>
-
  <button class="menu" onclick="openPage('approved-videos.html')">
   <span>✅</span> Approved Videos
  </button>
-
  <button class="menu" onclick="openPage('rejected-videos.html')">
   <span>❌</span> Rejected Videos
  </button>
 
  <h2>Settings</h2>
-
  <button class="menu" onclick="openPage('settings.html')">
   <span>⚙️</span> Settings
  </button>
@@ -133,15 +116,91 @@ button.logout{
   🔒 LOCK ADMIN
  </button>
 
- <div class="note">
-  VYRO ADMIN · Dashboard
- </div>
-
+ <div class="note">VYRO ADMIN · Dashboard</div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
+firebase.initializeApp({
+ apiKey:"AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+ authDomain:"bd-top-up-7cc7b.firebaseapp.com",
+ projectId:"bd-top-up-7cc7b",
+ storageBucket:"bd-top-up-7cc7b.firebasestorage.app",
+ messagingSenderId:"106650467176",
+ appId:"1:106650467176:web:204865206e7a9e3ad2b4dd"
+});
+
+const adminAuth=firebase.auth();
+const walletAPI="https://gkpcyicpssvjaguwpufh.supabase.co/functions/v1/vyro-wallet";
+
+let walletVisible=false;
+let walletHideTimer=null;
+
+async function toggleAdminBalance(){
+ const btn=document.getElementById("showBalanceBtn");
+ const label=document.getElementById("adminBalance");
+
+ if(walletVisible){
+  walletVisible=false;
+  label.textContent="৳ ••••••";
+  btn.textContent="ব্যালেন্স দেখুন";
+  clearTimeout(walletHideTimer);
+  return;
+ }
+
+ try{
+  btn.disabled=true;
+  btn.textContent="লোড হচ্ছে…";
+
+  let user=adminAuth.currentUser;
+
+  if(!user){
+   await adminAuth.signInWithPopup(
+    new firebase.auth.GoogleAuthProvider()
+   );
+   user=adminAuth.currentUser;
+  }
+
+  const token=await user.getIdToken(true);
+
+  const response=await fetch(walletAPI+"?view=admin_balance",{
+   headers:{"Authorization":"Bearer "+token}
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||"ব্যালেন্স আনা যায়নি");
+  }
+
+  label.textContent="৳ "+Number(data.balance||0).toLocaleString(
+   "en-BD",
+   {minimumFractionDigits:2,maximumFractionDigits:2}
+  );
+
+  walletVisible=true;
+  btn.textContent="লুকান";
+
+  walletHideTimer=setTimeout(()=>{
+   walletVisible=false;
+   label.textContent="৳ ••••••";
+   btn.textContent="ব্যালেন্স দেখুন";
+  },10000);
+
+ }catch(error){
+  alert(error.message||"ব্যালেন্স লোড হয়নি");
+  btn.textContent="আবার চেষ্টা করুন";
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+document.getElementById("showBalanceBtn")
+ .addEventListener("click",toggleAdminBalance);
+
 // Dashboard access check
-if(sessionStorage.getItem("vyro_admin_unlocked") !== "yes"){
+if(sessionStorage.getItem("vyro_admin_unlocked")!=="yes"){
  location.replace("index.html");
 }
 
@@ -154,6 +213,5 @@ function lockAdmin(){
  location.replace("index.html");
 }
 </script>
-
 </body>
-  </html>
+</html>
