@@ -304,25 +304,36 @@ async function sendMoney(){
   sending=false;
  }
 }
+const holdBtn=$("holdBtn");
 
-$("holdBtn").addEventListener("pointerdown",e=>{
+holdBtn.style.touchAction="none";
+
+holdBtn.addEventListener("pointerdown",e=>{
  e.preventDefault();
- if(sending)return;
+ if(sending||timer)return;
+
+ holdBtn.setPointerCapture(e.pointerId);
  $("holdMsg").textContent="৩ সেকেন্ড ধরে রাখুন…";
- timer=setTimeout(sendMoney,3000);
+
+ timer=setTimeout(()=>{
+  timer=null;
+  sendMoney();
+ },3000);
 });
 
 function cancelHold(){
  if(timer){
   clearTimeout(timer);
   timer=null;
-  if(!sending) $("holdMsg").textContent="বাতিল হয়েছে। আবার ধরে রাখুন।";
+  if(!sending){
+   $("holdMsg").textContent="বাতিল হয়েছে। আবার ধরে রাখুন।";
+  }
  }
 }
 
-["pointerup","pointerleave","pointercancel"].forEach(event=>{
- $("holdBtn").addEventListener(event,cancelHold);
-});
+holdBtn.addEventListener("pointerup",cancelHold);
+holdBtn.addEventListener("pointercancel",cancelHold);
+
 
 $("shareBtn").onclick=async()=>{
  try{
